@@ -15,7 +15,7 @@ const CartListView = props => {
       typeof eachItem.price === 'string'
         ? parseFloat(eachItem.price.replace('₹', ''))
         : eachItem.price
-    return total + itemPrice * eachItem.quantity
+    return total + itemPrice * eachItem.count
   }, 0)
 
   const onClickCheckout = () => {

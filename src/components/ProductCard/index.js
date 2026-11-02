@@ -20,7 +20,7 @@ class ProductCard extends Component {
           this.setState(
             prevState => ({quantity: prevState.quantity + 1}),
             () => {
-              addCartItem({...details, quantity: quantity + 1})
+              addCartItem({...details, count: quantity + 1})
             },
           )
         }
