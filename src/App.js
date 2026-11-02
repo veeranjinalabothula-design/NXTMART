@@ -34,7 +34,7 @@ class App extends Component {
       cartList: prevState.cartList.map(eachCartItem => {
         if (id === eachCartItem.id) {
           const updatedQuantity = eachCartItem.count + 1
-          return {...eachCartItem, quantity: updatedQuantity}
+          return {...eachCartItem, count: updatedQuantity}
         }
         return eachCartItem
       }),
@@ -49,7 +49,7 @@ class App extends Component {
         cartList: prevState.cartList.map(eachCartItem => {
           if (id === eachCartItem.id) {
             const updatedQuantity = eachCartItem.count - 1
-            return {...eachCartItem, quantity: updatedQuantity}
+            return {...eachCartItem, count: updatedQuantity}
           }
           return eachCartItem
         }),
@@ -79,7 +79,7 @@ class App extends Component {
           if (productObject.id === eachCartItem.id) {
             const updatedQuantity = eachCartItem.count + product.count
 
-            return {...eachCartItem, quantity: updatedQuantity}
+            return {...eachCartItem, count: updatedQuantity}
           }
           return eachCartItem
         }),
