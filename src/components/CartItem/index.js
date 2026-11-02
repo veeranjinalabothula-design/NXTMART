@@ -5,7 +5,7 @@ import './index.css'
 
 const CartItem = props => {
   const {cartItemDetails} = props
-  const {id, imageUrl, quantity, price, count} = cartItemDetails
+  const {id, image, name, weight, price, quantity} = cartItemDetails
 
   const {incrementCartItemQuantity, decrementCartItemQuantity} = useContext(
     CartContext,
@@ -13,10 +13,11 @@ const CartItem = props => {
 
   return (
     <li className="cart-item" data-testid="cartItem">
-      <img className="cart-item-image" src={imageUrl} alt="product" />
+      <img className="cart-item-image" src={image} alt="product" />
       <div className="cart-item-details">
-        <p className="cart-item-quantity">{quantity}</p>
-        <p className="cart-item-price">₹{price}</p>
+        <p className="cart-item-name">{name}</p>
+        <p className="cart-item-weight">{weight}</p>
+        <p className="cart-item-price">{price}</p>
 
         <div className="quantity-controls">
           <button
@@ -27,7 +28,7 @@ const CartItem = props => {
             -
           </button>
           <p className="item-count" data-testid="item-quantity">
-            {count}
+            {quantity}
           </p>
           <button
             type="button"

@@ -1,11 +1,13 @@
 import {Component} from 'react'
 import {Route, Switch, Redirect} from 'react-router-dom'
+import Payment from './components/Payment'
 import Login from './components/Login'
 import Home from './components/Home'
 import Cart from './components/Cart'
 import NotFound from './components/NotFound'
 import CartContext from './context/CartContext'
 import ProtectedRoute from './components/ProtectedRoute'
+
 import './App.css'
 
 class App extends Component {
@@ -106,6 +108,7 @@ class App extends Component {
           <Route exact path="/login" component={Login} />
           <ProtectedRoute exact path="/" component={Home} />
           <ProtectedRoute exact path="/cart" component={Cart} />
+          <Route exact path="/payment" component={Payment} />
           <Route component={NotFound} />
           <Redirect to="not-found" />
         </Switch>
