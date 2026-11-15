@@ -1,10 +1,9 @@
 import {Component} from 'react'
 import Cookies from 'js-cookie'
-import Loader from 'react-loader-spinner'
 import Header from '../Header'
+import Categories from '../Categories'
 import Products from '../Products'
-import Category from '../Category'
-import Footer from '../Footer'
+
 import './index.css'
 
 const apiStatusConstants = {
@@ -16,125 +15,133 @@ const apiStatusConstants = {
 
 class Home extends Component {
   state = {
-    productsList: [],
+    categoriesList: [],
+    activeCategoryId: '',
     apiStatus: apiStatusConstants.initial,
-    activeCategory: '',
   }
 
   componentDidMount() {
-    this.getProducts()
+    this.getCategoryList()
   }
 
-  getProducts = async () => {
-    this.setState({
-      apiStatus: apiStatusConstants.inProgress,
-    })
-    const jwtToken = Cookies.get('jwt_token')
-    const url = 'https://apis2.ccbp.in/nxt-mart/category-list-details'
+  getCategoryList = async () => {
+    this.setState({apiStatus: apiStatusConstants.inProgress})
 
+    const jwtToken = Cookies.get('jwt_token')
+    const apiUrl = 'https://apis2.ccbp.in/nxt-mart/category-list-details'
     const options = {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${jwtToken}`,
       },
     }
-    const response = await fetch(url, options)
-    if (response.ok === true) {
+
+    try {
+      const response = await fetch(apiUrl, options)
       const data = await response.json()
-      const updatedData = data.categories.map(each => ({
-        name: each.name,
-        products: each.products,
-      }))
-      this.setState({
-        productsList: updatedData,
-        apiStatus: apiStatusConstants.success,
-        activeCategory: updatedData[0].name,
-      })
-    } else {
+
+      if (response.ok === true) {
+        const updatedData = data.categories.map(eachCategory => ({
+          id: eachCategory.id,
+          name: eachCategory.name,
+          imageUrl: eachCategory.image_url,
+          products: eachCategory.products.map(eachProduct => ({
+            id: eachProduct.id,
+            name: eachProduct.name,
+            weight: eachProduct.weight,
+            price: eachProduct.price,
+            image: eachProduct.image_url,
+          })),
+        }))
+
+        this.setState({
+          categoriesList: updatedData,
+          activeCategoryId: updatedData[0].id,
+          apiStatus: apiStatusConstants.success,
+        })
+      } else {
+        this.setState({apiStatus: apiStatusConstants.failure})
+      }
+    } catch (error) {
       this.setState({apiStatus: apiStatusConstants.failure})
     }
   }
 
-  updateActiveCategory = name => {
-    this.setState({activeCategory: name})
-  }
-
-  getFilteredData = () => {
-    const {productsList} = this.state
-    const {activeCategory} = this.state
-    const filteredData = productsList.filter(
-      each => each.name === activeCategory,
-    )
-    return filteredData
+  setActiveCategoryId = categoryId => {
+    this.setState({activeCategoryId: categoryId})
   }
 
   renderLoadingView = () => (
-    <div className="products-loader-container" data-testid="loader">
-      <Loader type="ThreeDots" color="#0b69ff" height="50" width="50" />
+    <div className="loader-container" data-testid="loader">
+      <p>Loading...</p>
     </div>
   )
 
-  onClickRetry = () => {
-    this.getProducts()
-  }
-
   renderFailureView = () => (
-    <div className="failure-container">
+    <div className="failure-view">
       <img
-        src="https://res.cloudinary.com/dezjxjqqp/image/upload/v1709642523/fail_nzisno.png"
+        src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-failure-view-img.png"
         alt="failure view"
-        data-testid="failure view"
+        className="failure-view-image"
       />
-      <h1>Oops! Something Went Wrong</h1>
-      <p>We are having some trouble.</p>
-
-      <button className="btn" type="button" onClick={this.onClickRetry}>
+      <h1 className="failure-heading">Oops! Something Went Wrong</h1>
+      <p className="failure-description">We are having some trouble</p>
+      <button
+        type="button"
+        className="retry-button"
+        onClick={this.getCategoryList}
+      >
         Retry
       </button>
     </div>
   )
 
-  renderProductsListView = () => {
-    const data = this.getFilteredData()
+  renderSuccessView = () => {
+    const {categoriesList, activeCategoryId} = this.state
+    const activeCategoryDetails = categoriesList.find(
+      eachCategory => eachCategory.id === activeCategoryId,
+    )
+
     return (
-      <div className="products-container">
-        {data.map(eachItem => (
-          <Products key={eachItem.name} productDetails={eachItem} />
-        ))}
+      <div className="home-success-view">
+        <Categories
+          categoriesList={categoriesList}
+          activeCategoryId={activeCategoryId}
+          setActiveCategoryId={this.setActiveCategoryId}
+        />
+        <Products productsList={activeCategoryDetails.products} />
       </div>
     )
   }
 
-  renderApiStatus = () => {
+  render() {
     const {apiStatus} = this.state
+
     switch (apiStatus) {
       case apiStatusConstants.success:
-        return this.renderProductsListView()
-      case apiStatusConstants.inProgress:
-        return this.renderLoadingView()
+        return (
+          <>
+            <Header />
+            {this.renderSuccessView()}
+          </>
+        )
       case apiStatusConstants.failure:
-        return this.renderFailureView()
+        return (
+          <>
+            <Header />
+            {this.renderFailureView()}
+          </>
+        )
+      case apiStatusConstants.inProgress:
+        return (
+          <>
+            <Header />
+            {this.renderLoadingView()}
+          </>
+        )
       default:
         return null
     }
-  }
-
-  render() {
-    const {productsList, activeCategory} = this.state
-    return (
-      <>
-        <Header />
-        <div className="home-container">
-          <Category
-            details={productsList}
-            updateActiveCategory={this.updateActiveCategory}
-            activeCategory={activeCategory}
-          />
-          {this.renderApiStatus()}
-        </div>
-        <Footer />
-      </>
-    )
   }
 }
 

@@ -1,6 +1,7 @@
 import {Component} from 'react'
+import {CartContext} from '../../context/CartContext'
+
 import './index.css'
-import CartContext from '../../context/CartContext'
 
 class ProductCard extends Component {
   state = {quantity: 0}
@@ -16,14 +17,17 @@ class ProductCard extends Component {
           decrementCartItemQuantity,
           addCartItem,
         } = value
+
         const onClickAdd = () => {
           this.setState(
             prevState => ({quantity: prevState.quantity + 1}),
             () => {
-              addCartItem({...details, count: quantity + 1})
+              const {quantity: updatedQuantity} = this.state
+              addCartItem({...details, count: updatedQuantity})
             },
           )
         }
+
         const onDecrementQuantity = () => {
           if (quantity >= 1) {
             this.setState(prevState => ({quantity: prevState.quantity - 1}))
@@ -35,22 +39,30 @@ class ProductCard extends Component {
           this.setState(prevState => ({quantity: prevState.quantity + 1}))
           incrementCartItemQuantity(id)
         }
+
         return (
-          <li className="product-card" data-testid="product">
-            <img src={image} alt={name} className="image" />
+          <li className="product-item" data-testid="product">
+            <img src={image} alt={name} className="thumbnail" />
+            <h1 className="title">{name}</h1>
+            <p className="brand">{weight}</p>
             <div className="product-details">
-              <div className="info">
-                <p className="product-name">{name}</p>
-                <p className="product-weight">{weight}</p>
-                <p className="product-price">{price}</p>
-              </div>
-              {quantity > 0 ? (
+              <p className="price">₹{price}</p>
+              {quantity === 0 ? (
+                <button
+                  type="button"
+                  className="btn"
+                  data-testid="add-button"
+                  onClick={onClickAdd}
+                >
+                  Add
+                </button>
+              ) : (
                 <div className="controls">
                   <button
                     type="button"
                     className="control-btn"
-                    onClick={onDecrementQuantity}
                     data-testid="decrement-count"
+                    onClick={onDecrementQuantity}
                   >
                     -
                   </button>
@@ -60,21 +72,12 @@ class ProductCard extends Component {
                   <button
                     type="button"
                     className="control-btn"
-                    onClick={onIncrementQuantity}
                     data-testid="increment-count"
+                    onClick={onIncrementQuantity}
                   >
                     +
                   </button>
                 </div>
-              ) : (
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={onClickAdd}
-                  data-testid="add-button"
-                >
-                  Add
-                </button>
               )}
             </div>
           </li>
@@ -87,4 +90,5 @@ class ProductCard extends Component {
     return <>{this.renderProductCard()}</>
   }
 }
+
 export default ProductCard

@@ -1,18 +1,22 @@
+import Category from '../Category'
+
 import './index.css'
 
 const Categories = props => {
-  const {categoryDetails, updateActiveCategory, isActive} = props
-  const activeClass = isActive ? 'category-btn active' : 'category-btn'
-  const {name} = categoryDetails
-  const onActiveCategory = () => {
-    updateActiveCategory(name)
-  }
+  const {categoriesList, activeCategoryId, setActiveCategoryId} = props
+
   return (
-    <div className="categories-btns">
-      <button type="button" className={activeClass} onClick={onActiveCategory}>
-        {name}
-      </button>
-    </div>
+    <ul className="categories-list">
+      {categoriesList.map(eachCategory => (
+        <Category
+          categoryDetails={eachCategory}
+          key={eachCategory.id}
+          isActive={eachCategory.id === activeCategoryId}
+          setActiveCategoryId={setActiveCategoryId}
+        />
+      ))}
+    </ul>
   )
 }
+
 export default Categories

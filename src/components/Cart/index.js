@@ -1,40 +1,51 @@
+import {Component} from 'react'
+import {Link} from 'react-router-dom'
+import {CartContext} from '../../context/CartContext'
 import Header from '../Header'
 import CartListView from '../CartListView'
-import CartContext from '../../context/CartContext'
 import EmptyCartView from '../EmptyCartView'
+
 import './index.css'
 
-const Cart = () => (
-  <CartContext.Consumer>
-    {value => {
-      const {cartList, removeAllCartItems} = value
-      const showEmptyView = cartList.length === 0
-      const onClickRemoveAllBtn = () => {
-        removeAllCartItems()
-      }
-      return (
-        <>
-          <Header />
-          <div className="cart-container">
-            {showEmptyView ? (
-              <EmptyCartView />
-            ) : (
-              <div className="cart-content-container">
-                <h1 className="cart-heading">Items</h1>
-                <button
-                  type="button"
-                  className="remove-all-btn"
-                  onClick={onClickRemoveAllBtn}
-                >
-                  Remove All
-                </button>
-                <CartListView />
+class Cart extends Component {
+  render() {
+    return (
+      <CartContext.Consumer>
+        {value => {
+          const {cartList, removeAllCartItems} = value
+          const showEmptyView = cartList.length === 0
+
+          return (
+            <>
+              <Header />
+              <div className="cart-container">
+                {showEmptyView ? (
+                  <EmptyCartView />
+                ) : (
+                  <div className="cart-content-container">
+                    <h1 className="cart-heading">My Cart</h1>
+                    <button
+                      type="button"
+                      className="remove-all-button"
+                      onClick={removeAllCartItems}
+                    >
+                      Remove All
+                    </button>
+                    <CartListView />
+                    <Link to="/payment" className="checkout-link">
+                      <button type="button" className="checkout-button">
+                        Checkout
+                      </button>
+                    </Link>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        </>
-      )
-    }}
-  </CartContext.Consumer>
-)
+            </>
+          )
+        }}
+      </CartContext.Consumer>
+    )
+  }
+}
+
 export default Cart

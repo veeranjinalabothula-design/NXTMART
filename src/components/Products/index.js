@@ -1,18 +1,20 @@
 import ProductCard from '../ProductCard'
+
 import './index.css'
 
 const Products = props => {
-  const {productDetails} = props
-  const {name, products} = productDetails
+  const {productsList} = props
+
   return (
-    <>
-      <h1 className="category-name">{name}</h1>
+    <div className="products-container">
+      <h1 className="products-heading">Products</h1>
       <ul className="products-list">
-        {products.map(eachProduct => (
-          <ProductCard key={eachProduct.id} details={eachProduct} />
+        {productsList.map(eachProduct => (
+          <ProductCard details={eachProduct} key={eachProduct.id} />
         ))}
       </ul>
-    </>
+    </div>
   )
 }
+
 export default Products
