@@ -4,6 +4,7 @@ import {CartContext} from '../../context/CartContext'
 import Header from '../Header'
 import CartListView from '../CartListView'
 import EmptyCartView from '../EmptyCartView'
+import Footer from '../Footer'
 
 import './index.css'
 
@@ -32,14 +33,16 @@ class Cart extends Component {
                       Remove All
                     </button>
                     <CartListView />
-                    <Link to="/payment" className="checkout-link">
-                      <button type="button" className="checkout-button">
-                        Checkout
-                      </button>
+                    <Link
+                      to="/payment"
+                      className="checkout-button checkout-link"
+                    >
+                      Checkout
                     </Link>
                   </div>
                 )}
               </div>
+              <Footer />
             </>
           )
         }}

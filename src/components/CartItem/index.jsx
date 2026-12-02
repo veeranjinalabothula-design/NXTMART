@@ -13,6 +13,7 @@ const CartItem = props => {
   const {id, name, weight, image, count} = cartItemDetails
   const itemPrice = parseNumber(cartItemDetails.price)
   const itemCount = parseNumber(count)
+  const lineTotal = Number((itemPrice * itemCount).toFixed(2))
 
   return (
     <CartContext.Consumer>
@@ -46,7 +47,7 @@ const CartItem = props => {
                   +
                 </button>
               </div>
-              <p className="cart-item-price">₹{itemPrice}</p>
+              <p className="cart-item-price">₹{lineTotal}</p>
             </div>
           </li>
         )

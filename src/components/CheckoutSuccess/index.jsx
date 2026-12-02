@@ -12,8 +12,8 @@ const CheckoutSuccess = () => (
         className="success-image"
       />
       <h1>Thank you for ordering</h1>
-      <Link to="/products">
-        <button type="button">Return to Homepage</button>
+      <Link to="/" className="return-home-button">
+        Return to Homepage
       </Link>
     </div>
   </>

@@ -1,6 +1,24 @@
-.notfound-container {
+.not-found-container {
   display: flex;
+  min-height: calc(100vh - 72px);
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.not-found-image {
+  width: min(320px, 75vw);
+}
+
+.not-found-heading {
+  color: #26352b;
+  font-size: 26px;
+}
+
+.not-found-description {
+  color: #647168;
+  max-width: 420px;
 }

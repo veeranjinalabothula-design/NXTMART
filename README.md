@@ -38,7 +38,14 @@ This is an individual assessment. All work must be your own. You can request for
 <summary>Click to view</summary>
 
 - Download dependencies by running `npm install`
-- Start up the app using `npm start`
+- Use Node.js 20.19 or newer, or Node.js 22.12 or newer.
+- Start the development server with `npm start`:
+
+  ```powershell
+  npm start
+  ```
+
+- Run `npm run lint`, `npm test`, and `npm run build` to check the code, run tests, and create a production build.
 </details>
 
 ### Completion Instructions

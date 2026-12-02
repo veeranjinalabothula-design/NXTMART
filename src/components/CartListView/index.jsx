@@ -14,19 +14,29 @@ const CartListView = () => (
     {value => {
       const {cartList} = value
 
-      const total = cartList.reduce(
-        (acc, item) => acc + parseNumber(item.price) * parseNumber(item.count),
+      const total = Number(
+        cartList
+          .reduce(
+            (acc, item) =>
+              acc + parseNumber(item.price) * parseNumber(item.count),
+            0,
+          )
+          .toFixed(2),
+      )
+
+      const totalItems = cartList.reduce(
+        (count, item) => count + parseNumber(item.count),
         0,
       )
 
-      const totalItems = cartList.length
-
       return (
         <div className="cart-list-container">
-          <h1 className="cart-total-heading">Total ({totalItems} items) :</h1>
-          <p className="cart-total-price" data-testid="total-price">
-            ₹{total}
-          </p>
+          <div className="cart-total">
+            <h2 className="cart-total-heading">Total ({totalItems} items)</h2>
+            <p className="cart-total-price" data-testid="total-price">
+              ₹{total}
+            </p>
+          </div>
           <ul className="cart-list">
             {cartList.map(eachItem => (
               <CartItem cartItemDetails={eachItem} key={eachItem.id} />

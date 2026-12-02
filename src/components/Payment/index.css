@@ -1,27 +1,28 @@
-.success-container {
+.payment-container {
   display: flex;
+  min-height: calc(100vh - 160px);
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  gap: 16px;
+  padding: 32px 20px;
+  text-align: center;
 }
-.text {
-  font-size: 26px;
-  font-weight: 600;
+
+.payment-heading {
+  color: #16833c;
+  font-size: 30px;
 }
-.info {
-  margin: 5px;
+
+.payment-message {
+  color: #647168;
 }
-.return-btn {
-  width: 160px;
-  border: none;
-  background-color: #088c03;
-  border-radius: 8px;
-  padding: 8px;
-  color: #ffffff;
-  margin: 15px;
-}
-.link-to-home {
+
+.return-home-button {
+  margin-top: 8px;
+  padding: 11px 20px;
+  border-radius: 6px;
+  background: #16833c;
+  color: #fff;
   text-decoration: none;
-  color: #ffffff;
 }

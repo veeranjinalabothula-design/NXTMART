@@ -5,6 +5,17 @@
   font-family: 'Roboto', sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #ffffff;
+  min-width: 320px;
+  background-color: #f7f8fa;
+  color: #17212b;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }

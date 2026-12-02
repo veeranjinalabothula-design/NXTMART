@@ -9,3 +9,12 @@
 .success-image {
   width: 200px;
 }
+
+.checkout-success-container a {
+  margin-top: 16px;
+  padding: 11px 20px;
+  border-radius: 6px;
+  background: #16833c;
+  color: #ffffff;
+  text-decoration: none;
+}

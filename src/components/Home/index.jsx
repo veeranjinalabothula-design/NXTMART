@@ -41,16 +41,24 @@ class Home extends Component {
       const data = await response.json()
 
       if (response.ok === true) {
+        if (!Array.isArray(data.categories) || data.categories.length === 0) {
+          this.setState({apiStatus: apiStatusConstants.failure})
+          return
+        }
+
         const updatedData = data.categories.map(eachCategory => ({
-          id: eachCategory.id,
+          id: eachCategory.name,
           name: eachCategory.name,
-          imageUrl: eachCategory.image_url,
-          products: eachCategory.products.map(eachProduct => ({
+          imageUrl:
+            eachCategory.image_url ||
+            eachCategory.products?.[0]?.image ||
+            '',
+          products: (eachCategory.products || []).map(eachProduct => ({
             id: eachProduct.id,
             name: eachProduct.name,
             weight: eachProduct.weight,
             price: eachProduct.price,
-            image: eachProduct.image_url,
+            image: eachProduct.image || eachProduct.image_url,
           })),
         }))
 
@@ -62,7 +70,7 @@ class Home extends Component {
       } else {
         this.setState({apiStatus: apiStatusConstants.failure})
       }
-    } catch (error) {
+    } catch {
       this.setState({apiStatus: apiStatusConstants.failure})
     }
   }
@@ -73,7 +81,7 @@ class Home extends Component {
 
   renderLoadingView = () => (
     <div className="loader-container" data-testid="loader">
-      <p>Loading...</p>
+      <div className="loader" role="status" aria-label="Loading products" />
     </div>
   )
 
@@ -109,7 +117,12 @@ class Home extends Component {
           activeCategoryId={activeCategoryId}
           setActiveCategoryId={this.setActiveCategoryId}
         />
-        <Products productsList={activeCategoryDetails.products} />
+        {activeCategoryDetails && (
+          <Products
+            categoryName={activeCategoryDetails.name}
+            productsList={activeCategoryDetails.products}
+          />
+        )}
       </div>
     )
   }

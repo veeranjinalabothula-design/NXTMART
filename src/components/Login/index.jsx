@@ -11,14 +11,21 @@ class Login extends Component {
     showErrorMsg: false,
     errorMsg: '',
     showPassword: false,
+    isSubmitting: false,
   }
 
   onChangeUsername = event => {
-    this.setState({username: event.target.value})
+    this.setState({
+      username: event.target.value,
+      showErrorMsg: false,
+    })
   }
 
   onChangePassword = event => {
-    this.setState({password: event.target.value})
+    this.setState({
+      password: event.target.value,
+      showErrorMsg: false,
+    })
   }
 
   onChangeShowPassword = event => {
@@ -37,12 +44,13 @@ class Login extends Component {
   }
 
   onSubmitFailure = errorMsg => {
-    this.setState({showErrorMsg: true, errorMsg})
+    this.setState({showErrorMsg: true, errorMsg, isSubmitting: false})
   }
 
   submitForm = async event => {
     event.preventDefault()
     const {username, password} = this.state
+    this.setState({isSubmitting: true, showErrorMsg: false})
 
     const userDetails = {username, password}
     const apiUrl = 'https://apis.ccbp.in/login'
@@ -55,12 +63,14 @@ class Login extends Component {
       const response = await fetch(apiUrl, options)
       const data = await response.json()
 
-      if (response.ok === true) {
+      if (response.ok === true && data.jwt_token) {
         this.onSubmitSuccess(data.jwt_token)
       } else {
-        this.onSubmitFailure(data.error_msg)
+        this.onSubmitFailure(
+          data.error_msg || 'Unable to log in. Please try again.',
+        )
       }
-    } catch (error) {
+    } catch {
       this.onSubmitFailure('Something went wrong. Please try again.')
     }
   }
@@ -72,6 +82,7 @@ class Login extends Component {
       showErrorMsg,
       errorMsg,
       showPassword,
+      isSubmitting,
     } = this.state
     const jwtToken = Cookies.get('jwt_token')
 
@@ -98,6 +109,8 @@ class Login extends Component {
             type="text"
             id="username"
             className="username-input-field"
+            autoComplete="username"
+            required
             value={username}
             onChange={this.onChangeUsername}
             placeholder="Username"
@@ -110,6 +123,8 @@ class Login extends Component {
             type={passwordType}
             id="password"
             className="password-input-field"
+            autoComplete="current-password"
+            required
             value={password}
             onChange={this.onChangePassword}
             placeholder="Password"
@@ -125,8 +140,12 @@ class Login extends Component {
             Show Password
           </label>
 
-          <button type="submit" className="login-button">
-            Login
+          <button
+            type="submit"
+            className="login-button"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'Logging in...' : 'Login'}
           </button>
 
           {showErrorMsg && <p className="error-message">*{errorMsg}</p>}

@@ -1,4 +1,4 @@
-import {Link, withRouter} from 'react-router-dom'
+import {Link, NavLink, withRouter} from 'react-router-dom'
 import Cookies from 'js-cookie'
 
 import './index.css'
@@ -23,14 +23,23 @@ const Header = props => {
 
         <ul className="nav-menu">
           <li className="nav-menu-item">
-            <Link to="/" className="nav-link">
+            <NavLink
+              exact
+              to="/"
+              className="nav-link"
+              activeClassName="active-nav-link"
+            >
               Home
-            </Link>
+            </NavLink>
           </li>
           <li className="nav-menu-item">
-            <Link to="/cart" className="nav-link">
+            <NavLink
+              to="/cart"
+              className="nav-link"
+              activeClassName="active-nav-link"
+            >
               Cart
-            </Link>
+            </NavLink>
           </li>
         </ul>
 

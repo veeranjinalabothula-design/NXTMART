@@ -1,77 +1,80 @@
-.header {
-  padding: 12px;
-  height: 80px;
+.nav-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  border-bottom: 1px solid #e6ebe7;
+  background: #fff;
+}
+
+.nav-content {
   display: flex;
+  width: min(1200px, calc(100% - 48px));
+  min-height: 72px;
+  align-items: center;
   justify-content: space-between;
-  background-color: rgba(216, 216, 216, 0.2);
+  gap: 24px;
+  margin: 0 auto;
 }
-.logo {
-  display: none;
-}
-@media screen and (max-width: 767px) {
-  .header {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    justify-content: center;
-    align-items: center;
-    height: 50px;
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
-    border-top: 1px solid rgb(169, 167, 167);
-    background-color: #ffffff;
-  }
-  .Links {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 12px;
-  }
-  .logout-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .website-logo {
-    display: none;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .logo {
-    display: block;
-  }
-  .list-item {
-    font-size: 12px;
-  }
-}
-.nav-links {
-  width: 300px;
-  list-style-type: none;
+
+.website-logo-link {
   display: flex;
-  justify-content: space-evenly;
   align-items: center;
 }
-.Links {
+
+.website-logo {
+  width: 120px;
+  height: auto;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-left: auto;
+  list-style: none;
+}
+
+.nav-link {
+  color: #4c5a50;
+  font-size: 15px;
   text-decoration: none;
-  color: #000000;
-  font-size: 16px;
 }
-.logout-btn {
-  background-color: transparent;
-  border: none;
-  outline: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
+
+.active-nav-link {
+  color: #16833c;
+  font-weight: 700;
 }
-.cart-btn {
-  background-color: transparent;
+
+.logout-button {
+  padding: 9px 16px;
+  border: 1px solid #16833c;
+  border-radius: 6px;
+  background: #fff;
+  color: #16833c;
   cursor: pointer;
-  border: none;
-  outline: none;
-  font-size: 16px;
+}
+
+@media screen and (max-width: 480px) {
+  .nav-content {
+    width: calc(100% - 28px);
+    min-height: 64px;
+    gap: 12px;
+  }
+
+  .website-logo {
+    width: 92px;
+  }
+
+  .nav-menu {
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+
+  .logout-button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
 }

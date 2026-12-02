@@ -1,48 +1,93 @@
-.bg-container {
-  background-image: url('https://res.cloudinary.com/dezjxjqqp/image/upload/v1708868647/j7s9pfeqfmawvemxlxyd.webp');
-  max-width: 100vw;
-  min-height: 100vh;
-  background-position: center;
-  background-size: cover;
+.login-container {
   display: flex;
-  flex-direction: column;
+  min-height: 100vh;
   align-items: center;
   justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #eaf5ed, #f8faf8 55%, #e1efe4);
 }
+
 .form-container {
-  padding: 20px;
-  width: 300px;
-  height: 300px;
-  border-radius: 8px;
-  background-color: #ffffff;
   display: flex;
+  width: min(100%, 400px);
   flex-direction: column;
+  padding: 36px;
+  border: 1px solid #e1e9e3;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(22 75 40 / 10%);
 }
-.website-logo {
+
+.login-website-logo {
+  width: 132px;
   align-self: center;
-  width: 80px;
+  margin-bottom: 24px;
 }
-.input-container {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 20px;
+
+.login-heading {
+  margin-bottom: 22px;
+  color: #203328;
+  font-size: 24px;
+  text-align: center;
 }
+
 .input-label {
-  font-size: 10px;
-}
-.check-box {
-  align-self: flex-start;
-  margin-bottom: 15px;
-}
-.login-button {
-  border-radius: 6px;
-  background-color: #088c03;
-  color: #ffffff;
-  padding: 8px;
-  border: none;
-  outline: none;
-}
-.error-message {
-  color: #ef4444;
+  margin: 12px 0 7px;
+  color: #48584d;
   font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.username-input-field,
+.password-input-field {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cfd9d1;
+  border-radius: 6px;
+  color: #26352b;
+  font-size: 15px;
+}
+
+.username-input-field:focus,
+.password-input-field:focus {
+  border-color: #16833c;
+  outline: 2px solid rgb(22 131 60 / 15%);
+}
+
+.show-password-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+  color: #48584d;
+  font-size: 14px;
+}
+
+.login-button {
+  padding: 11px;
+  border: 0;
+  border-radius: 6px;
+  background: #16833c;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.error-message {
+  margin-top: 12px;
+  color: #bd2c2c;
+  font-size: 13px;
+}
+
+@media screen and (max-width: 480px) {
+  .form-container {
+    padding: 28px 22px;
+  }
 }
